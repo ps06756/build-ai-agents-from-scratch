@@ -12,6 +12,8 @@ Learn to build AI Agents from scratch using LangGraph and LangChain. This compre
 - ✅ State management and data flow
 - ✅ Conditional routing and decision-making
 - ✅ Multi-step AI workflows
+- ✅ Effective prompting techniques for better LLM responses
+- ✅ Getting structured, type-safe JSON output from LLMs
 
 ## 📖 Tutorial Chapters
 
@@ -117,6 +119,89 @@ Learn to automate tool execution in graphs:
 
 ---
 
+### [Chapter 7: Advanced ToolNode Patterns](./chapters/07-Advanced%20ToolNode%20Patterns/)
+**Master advanced tool calling patterns**
+
+Learn sophisticated ToolNode techniques:
+- Understanding ToolNode internals
+- Multiple ToolNodes for different tool categories
+- Custom error handling and fallback mechanisms
+- Implementing custom ToolNode logic
+- Building production-ready agents
+- Complex multi-step tool chains
+
+📓 **Notebook**: [advanced_toolnode.ipynb](./chapters/07-Advanced%20ToolNode%20Patterns/advanced_toolnode.ipynb)
+
+**Examples**:
+- Research assistant with categorized tools
+- Error-handling tool execution
+- Data analysis agent with multiple tools
+
+---
+
+### [Chapter 8: Command Pattern for Routing](./chapters/08-Command%20Pattern%20for%20Routing/)
+**Alternative routing approach to conditional edges**
+
+Learn the Command pattern for explicit routing:
+- Understanding Command vs conditional edges
+- Self-routing nodes that specify next steps
+- Using Command for early termination
+- LLM-driven Command routing
+- When to use each routing approach
+- Mixing Command and conditional edges
+
+📓 **Notebook**: [command_routing.ipynb](./chapters/08-Command%20Pattern%20for%20Routing/command_routing.ipynb)
+
+**Examples**:
+- Content moderation with Command
+- LLM-driven support ticket router
+- Validation workflow with early exit
+
+---
+
+### [Chapter 9: Prompting Techniques](./chapters/09-Prompting%20Techniques/)
+**Master fundamental prompting patterns**
+
+Learn essential techniques for effective LLM communication:
+- Zero-shot vs few-shot prompting
+- System vs user messages for structured conversations
+- Chain-of-thought (CoT) prompting for complex reasoning
+- Prompt templates for reusable, consistent prompts
+- When to use each technique
+- Combining techniques for better results
+
+📓 **Notebook**: [prompting_techniques.ipynb](./chapters/09-Prompting%20Techniques/prompting_techniques.ipynb)
+
+**Examples**:
+- Sentiment analysis with zero-shot and few-shot
+- Customer support and technical expert agents
+- Math problem solving with CoT
+- Email generation with templates
+
+---
+
+### [Chapter 10: Structured Output](./chapters/10-Structured%20Output/)
+**Get consistent, typed JSON responses from LLMs**
+
+Learn to get structured data instead of free-form text:
+- Why structured output is critical for production agents
+- Pydantic models for defining schemas
+- Using `with_structured_output()` for typed responses
+- Different field types (strings, numbers, lists, nested objects)
+- Literal types for constrained choices (enums)
+- Integrating structured output in LangGraph workflows
+- Error handling and validation
+
+📓 **Notebook**: [structured_output.ipynb](./chapters/10-Structured%20Output/structured_output.ipynb)
+
+**Examples**:
+- User profile extraction pipeline
+- Sales data analysis with structured insights
+- Email classification with conditional routing
+- Multi-step workflows with typed data flow
+
+---
+
 ## 🚀 Getting Started
 
 ### Prerequisites
@@ -188,9 +273,21 @@ build-ai-agents-from-scratch/
 │   ├── 05-Simple Tool Calling/
 │   │   ├── README.md
 │   │   └── creating_tools.ipynb
-│   └── 06-Automated Tool Calling/
+│   ├── 06-Automated Tool Calling/
+│   │   ├── README.md
+│   │   └── automated_tool_calling.ipynb
+│   ├── 07-Advanced ToolNode Patterns/
+│   │   ├── README.md
+│   │   └── advanced_toolnode.ipynb
+│   ├── 08-Command Pattern for Routing/
+│   │   ├── README.md
+│   │   └── command_routing.ipynb
+│   ├── 09-Prompting Techniques/
+│   │   ├── README.md
+│   │   └── prompting_techniques.ipynb
+│   └── 10-Structured Output/
 │       ├── README.md
-│       └── automated_tool_calling.ipynb
+│       └── structured_output.ipynb
 └── README.md
 ```
 
@@ -198,11 +295,17 @@ build-ai-agents-from-scratch/
 
 **Recommended Order:**
 1. Start with **Chapter 1** to understand GenAI fundamentals
-2. Progress through **Chapters 2-3** to master graph mechanics
+2. Progress through **Chapters 2-3** to master graph mechanics and routing
 3. Learn to integrate AI in **Chapter 4**
 4. Extend capabilities with tools in **Chapters 5-6**
+5. Master advanced patterns in **Chapter 7** for production-ready agents
+6. Learn alternative routing with **Chapter 8** (Command pattern)
+7. Master prompting techniques in **Chapter 9** for effective LLM communication
+8. Get structured, typed responses in **Chapter 10** for production reliability
 
 Each chapter builds on previous concepts, so following the order is recommended for beginners.
+
+**Note**: Chapter 8 presents an alternative to Chapter 3's conditional edges - you can use either approach based on your needs!
 
 ## 🤝 Contributing
 

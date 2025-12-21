@@ -128,5 +128,4 @@ The notebook includes:
 ---
 
 **Previous Chapter**: [Chapter 5 - Simple Tool Calling](../05-Simple%20Tool%20Calling/)
-
-**Congratulations!** You now have all the fundamental skills to build autonomous AI agents with LangGraph!
+**Next Chapter**: [Chapter 7 - Advanced ToolNode Patterns](../07-Advanced%20ToolNode%20Patterns/) - Master advanced patterns for production-ready agents!
