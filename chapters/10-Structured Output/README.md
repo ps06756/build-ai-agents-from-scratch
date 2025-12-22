@@ -495,5 +495,6 @@ The notebook includes:
 ---
 
 **Previous Chapter**: [Chapter 9 - Prompting Techniques](../09-Prompting%20Techniques/)
+**Next Chapter**: [Chapter 11 - Agentic Patterns](../11-Agentic%20Patterns/)
 
 **Note**: Structured output is essential for building reliable, production-ready AI agents. Master it to create agents that integrate seamlessly with your applications!

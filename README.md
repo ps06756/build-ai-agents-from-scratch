@@ -14,6 +14,8 @@ Learn to build AI Agents from scratch using LangGraph and LangChain. This compre
 - ✅ Multi-step AI workflows
 - ✅ Effective prompting techniques for better LLM responses
 - ✅ Getting structured, type-safe JSON output from LLMs
+- ✅ Agentic architectural patterns (ReACT, Plan-and-Execute, Reflection)
+- ✅ Advanced multi-agent systems (Hierarchical, Router, Collaborative)
 
 ## 📖 Tutorial Chapters
 
@@ -202,6 +204,144 @@ Learn to get structured data instead of free-form text:
 
 ---
 
+### [Chapter 11: Agentic Patterns](./chapters/11-Agentic%20Patterns/)
+**Architectural patterns for building intelligent agents**
+
+Learn the major agentic patterns used in production AI systems:
+- **ReACT Pattern** - Reasoning and Acting in iterative cycles
+- **Plan-and-Execute** - Planning before execution
+- **Reflection** - Self-critique and improvement
+- **Multi-Agent Systems** - Multiple specialized agents working together
+- **Tool-Use Patterns** - Different approaches to tool integration
+- **Memory-Augmented Agents** - Agents with persistent memory
+- **Hierarchical Agents** - Manager-worker structures
+- **Router Pattern** - Intelligent delegation and routing
+- When to use each pattern and how to combine them
+
+📄 **Conceptual Guide**: This chapter focuses on understanding patterns, not implementation
+
+---
+
+### [Chapter 12: ReACT Agent](./chapters/12-ReACT%20Agent/)
+**Build transparent, reasoning agents**
+
+Implement the ReACT (Reasoning + Acting) pattern:
+- How ReACT agents think step-by-step
+- Explicit reasoning before each action
+- Building the ReACT loop (Thought → Action → Observation)
+- Tool integration in reasoning workflows
+- Debugging and explainability
+- Multi-step problem solving with visible reasoning
+
+📓 **Notebook**: [react_agent.ipynb](./chapters/12-ReACT%20Agent/react_agent.ipynb)
+
+**Examples**:
+- Research assistant with web search and calculator
+- Multi-step reasoning with tool chaining
+- Transparent thought process for debugging
+
+---
+
+### [Chapter 13: Plan-and-Execute Agent](./chapters/13-Plan-and-Execute%20Agent/)
+**Structured planning and systematic execution**
+
+Implement the Plan-and-Execute pattern:
+- Separating planning from execution
+- Creating structured plans with Pydantic
+- Step-by-step execution with progress tracking
+- Tool usage during plan execution
+- When to use Plan-and-Execute vs ReACT
+- Building predictable, efficient workflows
+
+📓 **Notebook**: [plan_and_execute_agent.ipynb](./chapters/13-Plan-and-Execute%20Agent/plan_and_execute_agent.ipynb)
+
+**Examples**:
+- Data analysis with structured planning
+- Multi-step research and comparison tasks
+- Comprehensive business report generation
+
+---
+
+### [Chapter 14: Reflection Agent](./chapters/14-Reflection%20Agent/)
+**Self-improving agents through critique**
+
+Implement the Reflection pattern:
+- Self-critique and iterative improvement
+- Structured reflection with quality scoring
+- Code generation with refinement
+- Tool-assisted validation
+- Quality tracking across iterations
+- Balancing quality vs. cost
+
+📓 **Notebook**: [reflection_agent.ipynb](./chapters/14-Reflection%20Agent/reflection_agent.ipynb)
+
+**Examples**:
+- Code generation with quality improvement
+- Multi-criteria reflection (correctness, quality, documentation)
+- Iterative refinement to production-ready code
+
+---
+
+### [Chapter 15: Hierarchical Agents](./chapters/15-Hierarchical%20Agents/)
+**Manager-worker agent structures**
+
+Implement hierarchical agent systems:
+- Supervisor-worker patterns
+- Task delegation and decomposition
+- Specialized worker agents
+- Result aggregation
+- Parallel and sequential execution
+- Scalable multi-level hierarchies
+
+📓 **Notebook**: [hierarchical_agents.ipynb](./chapters/15-Hierarchical%20Agents/hierarchical_agents.ipynb)
+
+**Examples**:
+- Research assistant with specialized workers
+- Content creation pipeline
+- Multi-domain task coordination
+
+---
+
+### [Chapter 16: Router Pattern](./chapters/16-Router%20Pattern/)
+**Intelligent request routing and delegation**
+
+Implement smart routing systems:
+- Rule-based and semantic routing
+- LLM-powered intent classification
+- Multi-path routing strategies
+- Confidence-based routing
+- Route optimization
+- Combining routers with other patterns
+
+📓 **Notebook**: [router_pattern.ipynb](./chapters/16-Router%20Pattern/router_pattern.ipynb)
+
+**Examples**:
+- Customer support ticket routing
+- Multi-domain query systems
+- Dynamic agent selection
+
+---
+
+### [Chapter 17: Multi-Agent Systems](./chapters/17-Multi-Agent%20Systems/)
+**Collaborative agent networks**
+
+Implement multi-agent collaboration:
+- Agent-to-agent communication
+- Shared state management
+- Consensus and conflict resolution
+- Collaborative workflows
+- Debate and voting systems
+- Emergent behavior patterns
+
+📓 **Notebook**: [multi_agent_systems.ipynb](./chapters/17-Multi-Agent%20Systems/multi_agent_systems.ipynb)
+
+**Examples**:
+- Research paper writing team
+- Software development collaboration
+- Investment analysis consensus
+
+---
+
 ## 🚀 Getting Started
 
 ### Prerequisites
@@ -285,9 +425,29 @@ build-ai-agents-from-scratch/
 │   ├── 09-Prompting Techniques/
 │   │   ├── README.md
 │   │   └── prompting_techniques.ipynb
-│   └── 10-Structured Output/
+│   ├── 10-Structured Output/
+│   │   ├── README.md
+│   │   └── structured_output.ipynb
+│   ├── 11-Agentic Patterns/
+│   │   └── README.md
+│   ├── 12-ReACT Agent/
+│   │   ├── README.md
+│   │   └── react_agent.ipynb
+│   ├── 13-Plan-and-Execute Agent/
+│   │   ├── README.md
+│   │   └── plan_and_execute_agent.ipynb
+│   ├── 14-Reflection Agent/
+│   │   ├── README.md
+│   │   └── reflection_agent.ipynb
+│   ├── 15-Hierarchical Agents/
+│   │   ├── README.md
+│   │   └── hierarchical_agents.ipynb
+│   ├── 16-Router Pattern/
+│   │   ├── README.md
+│   │   └── router_pattern.ipynb
+│   └── 17-Multi-Agent Systems/
 │       ├── README.md
-│       └── structured_output.ipynb
+│       └── multi_agent_systems.ipynb
 └── README.md
 ```
 
@@ -302,10 +462,21 @@ build-ai-agents-from-scratch/
 6. Learn alternative routing with **Chapter 8** (Command pattern)
 7. Master prompting techniques in **Chapter 9** for effective LLM communication
 8. Get structured, typed responses in **Chapter 10** for production reliability
+9. Understand agentic architectural patterns in **Chapter 11** to design sophisticated agents
+10. Implement specific patterns:
+    - **Chapter 12**: ReACT agents for transparent reasoning
+    - **Chapter 13**: Plan-and-Execute for structured workflows
+    - **Chapter 14**: Reflection for high-quality outputs
+11. Master advanced multi-agent architectures:
+    - **Chapter 15**: Hierarchical agents for task delegation
+    - **Chapter 16**: Router pattern for intelligent routing
+    - **Chapter 17**: Multi-agent systems for collaborative AI
 
 Each chapter builds on previous concepts, so following the order is recommended for beginners.
 
-**Note**: Chapter 8 presents an alternative to Chapter 3's conditional edges - you can use either approach based on your needs!
+**Note**:
+- Chapter 8 presents an alternative to Chapter 3's conditional edges - you can use either approach based on your needs!
+- Chapter 11 is conceptual and ties together patterns that you implement in Chapters 12-14
 
 ## 🤝 Contributing
 
