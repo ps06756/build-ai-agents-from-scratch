@@ -167,7 +167,7 @@ Learn the Command pattern for explicit routing:
 Learn essential techniques for effective LLM communication:
 - Zero-shot vs few-shot prompting
 - System vs user messages for structured conversations
-- Chain-of-thought (CoT) prompting for complex reasoning
+- Reasoning-oriented prompting and concise, user-facing rationales
 - Prompt templates for reusable, consistent prompts
 - When to use each technique
 - Combining techniques for better results
@@ -226,9 +226,9 @@ Learn the major agentic patterns used in production AI systems:
 **Build transparent, reasoning agents**
 
 Implement the ReACT (Reasoning + Acting) pattern:
-- How ReACT agents think step-by-step
-- Explicit reasoning before each action
-- Building the ReACT loop (Thought → Action → Observation)
+- How ReACT agents select actions step-by-step
+- Observable action traces before each tool call
+- Building the ReACT loop (Plan → Action → Observation)
 - Tool integration in reasoning workflows
 - Debugging and explainability
 - Multi-step problem solving with visible reasoning
@@ -238,7 +238,7 @@ Implement the ReACT (Reasoning + Acting) pattern:
 **Examples**:
 - Research assistant with web search and calculator
 - Multi-step reasoning with tool chaining
-- Transparent thought process for debugging
+- Observable tool trace for debugging
 
 ---
 
@@ -282,71 +282,11 @@ Implement the Reflection pattern:
 
 ---
 
-### [Chapter 15: Hierarchical Agents](./chapters/15-Hierarchical%20Agents/)
-**Manager-worker agent structures**
-
-Implement hierarchical agent systems:
-- Supervisor-worker patterns
-- Task delegation and decomposition
-- Specialized worker agents
-- Result aggregation
-- Parallel and sequential execution
-- Scalable multi-level hierarchies
-
-📓 **Notebook**: [hierarchical_agents.ipynb](./chapters/15-Hierarchical%20Agents/hierarchical_agents.ipynb)
-
-**Examples**:
-- Research assistant with specialized workers
-- Content creation pipeline
-- Multi-domain task coordination
-
----
-
-### [Chapter 16: Router Pattern](./chapters/16-Router%20Pattern/)
-**Intelligent request routing and delegation**
-
-Implement smart routing systems:
-- Rule-based and semantic routing
-- LLM-powered intent classification
-- Multi-path routing strategies
-- Confidence-based routing
-- Route optimization
-- Combining routers with other patterns
-
-📓 **Notebook**: [router_pattern.ipynb](./chapters/16-Router%20Pattern/router_pattern.ipynb)
-
-**Examples**:
-- Customer support ticket routing
-- Multi-domain query systems
-- Dynamic agent selection
-
----
-
-### [Chapter 17: Multi-Agent Systems](./chapters/17-Multi-Agent%20Systems/)
-**Collaborative agent networks**
-
-Implement multi-agent collaboration:
-- Agent-to-agent communication
-- Shared state management
-- Consensus and conflict resolution
-- Collaborative workflows
-- Debate and voting systems
-- Emergent behavior patterns
-
-📓 **Notebook**: [multi_agent_systems.ipynb](./chapters/17-Multi-Agent%20Systems/multi_agent_systems.ipynb)
-
-**Examples**:
-- Research paper writing team
-- Software development collaboration
-- Investment analysis consensus
-
----
-
 ## 🚀 Getting Started
 
 ### Prerequisites
 
-- Python 3.10+
+- Python 3.11+
 - Basic understanding of Python
 - An Anthropic API key (get one at [console.anthropic.com](https://console.anthropic.com/))
 
@@ -354,22 +294,28 @@ Implement multi-agent collaboration:
 
 1. Clone this repository:
 ```bash
-git clone https://github.com/yourusername/build-ai-agents-from-scratch.git
+git clone https://github.com/ps06756/build-ai-agents-from-scratch.git
 cd build-ai-agents-from-scratch
 ```
 
-2. Install dependencies:
+2. Create an isolated environment and install dependencies:
 ```bash
-pip install langgraph langchain-anthropic langchain-core
+python3 -m venv .venv
+source .venv/bin/activate  # Windows: .venv\\Scripts\\activate
+python3 -m pip install --upgrade pip
+python3 -m pip install -e '.[dev]'
 ```
 
 3. Set up your API key:
 ```bash
 # Linux/Mac
 export ANTHROPIC_API_KEY='your-api-key-here'
+# Optional: choose any model available to your Anthropic account
+export ANTHROPIC_MODEL='claude-sonnet-4-6'
 
 # Windows
 set ANTHROPIC_API_KEY=your-api-key-here
+set ANTHROPIC_MODEL=claude-sonnet-4-6
 ```
 
 ### Running the Examples
@@ -381,13 +327,13 @@ Each chapter contains Jupyter notebooks with complete, runnable code:
 cd chapters/02-Building\ Simple\ Workflow\ Graphs/
 
 # Launch Jupyter
-jupyter notebook workflow_graphs.ipynb
+jupyter lab workflow_graphs.ipynb
 ```
 
 Or run the Python examples directly:
 ```bash
 cd chapters/01-Introduction\ To\ Gen\ AI/examples/
-python single_turn_conversation.py
+python3 single_turn_conversation.py
 ```
 
 ## 📁 Repository Structure
@@ -436,18 +382,9 @@ build-ai-agents-from-scratch/
 │   ├── 13-Plan-and-Execute Agent/
 │   │   ├── README.md
 │   │   └── plan_and_execute_agent.ipynb
-│   ├── 14-Reflection Agent/
-│   │   ├── README.md
-│   │   └── reflection_agent.ipynb
-│   ├── 15-Hierarchical Agents/
-│   │   ├── README.md
-│   │   └── hierarchical_agents.ipynb
-│   ├── 16-Router Pattern/
-│   │   ├── README.md
-│   │   └── router_pattern.ipynb
-│   └── 17-Multi-Agent Systems/
+│   └── 14-Reflection Agent/
 │       ├── README.md
-│       └── multi_agent_systems.ipynb
+│       └── reflection_agent.ipynb
 └── README.md
 ```
 
@@ -467,16 +404,13 @@ build-ai-agents-from-scratch/
     - **Chapter 12**: ReACT agents for transparent reasoning
     - **Chapter 13**: Plan-and-Execute for structured workflows
     - **Chapter 14**: Reflection for high-quality outputs
-11. Master advanced multi-agent architectures:
-    - **Chapter 15**: Hierarchical agents for task delegation
-    - **Chapter 16**: Router pattern for intelligent routing
-    - **Chapter 17**: Multi-agent systems for collaborative AI
 
 Each chapter builds on previous concepts, so following the order is recommended for beginners.
 
 **Note**:
 - Chapter 8 presents an alternative to Chapter 3's conditional edges - you can use either approach based on your needs!
 - Chapter 11 is conceptual and ties together patterns that you implement in Chapters 12-14
+- The course currently ends at Chapter 14; later multi-agent chapters are planned rather than linked prematurely.
 
 ## 🤝 Contributing
 
@@ -484,6 +418,10 @@ Contributions are welcome! If you find issues or have suggestions for improvemen
 1. Fork the repository
 2. Create a feature branch
 3. Submit a pull request
+
+## Production notes
+
+The examples prioritize learning. Review the [production checklist](./docs/production-checklist.md) before connecting an agent to real data or side-effecting tools.
 
 ## 📄 License
 

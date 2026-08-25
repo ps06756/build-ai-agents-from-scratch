@@ -34,7 +34,7 @@ class State(TypedDict):
 
 
 # Initialize the LLM
-llm = ChatAnthropic(model="claude-3-5-sonnet-20241022")
+llm = ChatAnthropic(model=os.getenv("ANTHROPIC_MODEL", "claude-sonnet-4-6"))
 
 
 def chatbot(state: State):

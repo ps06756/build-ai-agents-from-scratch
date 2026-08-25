@@ -21,30 +21,28 @@ Traditional agents either:
 - **Just act**: Execute tools but don't explain their thinking
 
 ReACT combines both by alternating between:
-1. **Reasoning (Thought)**: LLM thinks about what to do next and explains why
+1. **Planning**: LLM determines the next action internally
 2. **Acting (Action)**: LLM uses a tool to gather information or perform an action
 3. **Observing (Observation)**: LLM receives the result of the action
 4. Repeat until the task is complete
 
 ## Why ReACT?
 
-### Transparency
-You can see exactly what the agent is thinking:
+### Observable execution
+Log a compact, safe execution trace rather than exposing private reasoning:
 ```
-Thought: "I need to find the current stock price of Apple"
+Status: "Retrieving Apple’s current and previous prices"
 Action: get_stock_price("AAPL")
 Observation: "$178.50"
-Thought: "Now I need to compare with yesterday's price"
 Action: get_historical_price("AAPL", "yesterday")
 Observation: "$175.20"
-Thought: "I have both prices, I can calculate the change"
 Final Answer: "Apple stock is up $3.30 (+1.88%) from yesterday"
 ```
 
 ### Explainability
-- Every action has a reason
-- You can debug by reading the thoughts
-- Users can understand the agent's decision-making process
+- Tool calls and results form an auditable trace
+- Developers can debug the graph without relying on hidden reasoning
+- Users can receive a concise rationale when it is useful
 
 ### Adaptability
 - Agent can adjust based on observations
@@ -72,14 +70,11 @@ Need tools?
 
 ## Key Concepts
 
-### 1. **Thought Generation**
-The LLM explicitly states its reasoning:
-- What information is needed?
-- What should be done next?
-- Why this action over others?
+### 1. **Action Planning**
+The LLM determines what information is needed and whether a tool is required.
 
 ### 2. **Action Selection**
-Based on the thought, the LLM chooses:
+Based on the current state and available tool descriptions, the LLM chooses:
 - Which tool to use
 - What parameters to pass
 - When to stop and provide final answer
@@ -114,7 +109,7 @@ class ReACTState(TypedDict):
     messages: Annotated[list, add_messages]
     # Messages contain:
     # - HumanMessage: user query
-    # - AIMessage: thoughts and tool calls
+    # - AIMessage: responses and tool calls
     # - ToolMessage: tool results
 ```
 
@@ -129,10 +124,10 @@ START → reasoning_node → [conditional]
 
 ### Nodes
 
-**1. Reasoning Node:**
-- LLM generates thought + decides action
+**1. Agent Node:**
+- LLM decides the next action
 - Either calls tools or provides final answer
-- Thought is visible in the response
+- Record tool calls, results, and a concise status in traces
 
 **2. Tool Node:**
 - Executes tools based on LLM's decision
@@ -147,12 +142,12 @@ The system message structures the ReACT behavior:
 You are a helpful assistant that can use tools.
 
 For each step:
-1. Think about what you need to do (explain your reasoning)
+1. Decide whether a tool is needed
 2. Use a tool if needed, or provide the final answer
 3. After using a tool, analyze the result
 4. Repeat until you can answer the question
 
-Be explicit about your thinking process.
+Provide a short user-facing status only when it helps; do not expose private reasoning.
 ```
 
 ## Example Workflow
@@ -161,42 +156,39 @@ Be explicit about your thinking process.
 
 ```
 [Iteration 1]
-Thought: "To answer this, I first need to know the capital of France,
-          which is Paris. Then I need to get the weather for Paris."
+Status: "Checking the weather for Paris."
 Action: get_weather("Paris")
 Observation: "Paris: 18°C, partly cloudy"
 
 [Iteration 2]
-Thought: "I now have the weather information for Paris. I can provide
-          the complete answer."
 Final Answer: "The weather in Paris (the capital of France) is 18°C
                and partly cloudy."
 ```
 
 ## Benefits
 
-✅ **Transparent Decision-Making**: See every thought
+✅ **Observable execution**: Inspect tool calls, results, and statuses
 ✅ **Debuggable**: Easy to identify where things go wrong
 ✅ **Adaptive**: Adjusts based on tool results
-✅ **Explainable to Users**: Can show reasoning process
-✅ **Educational**: Learn from the agent's thinking
+✅ **Explainable to Users**: Can show concise rationales and source results
+✅ **Educational**: Learn from the graph and its tool trace
 ✅ **Reliable**: Explicit reasoning reduces errors
 
 ## Challenges
 
-⚠️ **Token Usage**: Thoughts use additional tokens
+⚠️ **Token Usage**: Multi-step tool loops use additional tokens
 ⚠️ **Slower**: Extra reasoning steps take time
 ⚠️ **May Over-Think**: Sometimes just needs to act
-⚠️ **Prompt Engineering**: Needs good prompts for quality thoughts
+⚠️ **Prompt Engineering**: Needs clear tool descriptions and stopping rules
 
 ## Best Practices
 
-1. **Clear System Prompts**: Explicitly instruct the agent to think out loud
-2. **Structured Thoughts**: Encourage organized reasoning
-3. **Observation Reflection**: Ask agent to analyze tool results
+1. **Clear System Prompts**: Define tool-use and completion criteria
+2. **Structured Traces**: Record node, tool, arguments, outcome, and latency
+3. **Observation Handling**: Validate tool results before using them
 4. **Iteration Limits**: Prevent infinite loops
-5. **Logging**: Save all thoughts for debugging and analysis
-6. **User Visibility**: Show thoughts to users when helpful
+5. **Logging**: Save action traces for debugging and analysis
+6. **User Visibility**: Show concise statuses or summaries when helpful
 
 ## When to Use ReACT
 
@@ -221,7 +213,7 @@ For complete, runnable code examples with detailed explanations, see the **[reac
 The notebook includes:
 - Complete ReACT agent implementation
 - Multiple tools (calculator, web search, weather)
-- Detailed thought tracking
+- Observable tool and execution tracing
 - Multi-step reasoning examples
 - Error handling and iteration limits
 - Real-world use cases
@@ -231,4 +223,4 @@ The notebook includes:
 **Previous Chapter**: [Chapter 11 - Agentic Patterns](../11-Agentic%20Patterns/)
 **Next Chapter**: [Chapter 13 - Plan-and-Execute Agent](../13-Plan-and-Execute%20Agent/)
 
-**Note**: ReACT is one of the most important patterns for building transparent, trustworthy AI agents. The explicit reasoning makes your agents debuggable and explainable!
+**Note**: ReACT is valuable for adaptable tool use. Robust traces and well-defined tool boundaries make agents debuggable and explainable.

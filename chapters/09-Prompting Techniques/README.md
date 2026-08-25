@@ -9,7 +9,7 @@ This chapter covers fundamental prompting techniques that every AI agent builder
 By the end of this chapter, you'll be able to:
 - Choose between zero-shot and few-shot prompting for different tasks
 - Structure conversations using system and user messages effectively
-- Use chain-of-thought prompting for complex reasoning tasks
+- Use reasoning-oriented prompting and verifiable intermediate artifacts for complex tasks
 - Create reusable prompt templates for consistent results
 
 ## Key Concepts
@@ -64,9 +64,9 @@ Different message roles serve different purposes in chat-based LLM interactions:
 - Technical expert with domain knowledge
 - Content moderator with specific rules
 
-### 3. **Chain-of-Thought (CoT) Prompting**
+### 3. **Reasoning-Oriented Prompting**
 
-Encouraging the LLM to show step-by-step reasoning before arriving at the final answer.
+Ask the model to solve complex work carefully, then return a concise answer or a structured, verifiable artifact. Do not depend on exposing private reasoning for debugging; use tests, citations, calculations, and tool traces instead.
 
 **How it works:**
 Simply add phrases like:
@@ -163,7 +163,7 @@ Uses **templates with history** and **system messages**:
 ✅ Setting behavioral rules
 ✅ Specifying output constraints
 
-**Chain-of-Thought:**
+**Reasoning-oriented prompts:**
 ✅ Math problems
 ✅ Logical reasoning
 ✅ Multi-step workflows
@@ -183,7 +183,7 @@ The notebook includes:
 - Zero-shot vs few-shot comparison examples
 - System message examples (customer support, technical expert)
 - Multi-turn conversation with message history
-- Chain-of-thought examples (simple and few-shot)
+- Reasoning examples with concise outputs and verifiable results
 - Practical prompt templates (sentiment, email generation, conversational)
 - Best practices and real-world applications
 

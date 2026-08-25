@@ -42,8 +42,8 @@ The key insight: The agent **explains its reasoning** before each action, making
 
 ### Core Components
 
-1. **Thought Generation**: LLM decides what to do next and explains why
-2. **Action Selection**: Choose which tool to use based on thought
+1. **Action Planning**: LLM decides what to do next
+2. **Action Selection**: Choose which tool to use from the current state
 3. **Observation Processing**: Incorporate tool results into reasoning
 4. **Iteration**: Repeat until task is complete
 
@@ -72,22 +72,20 @@ The key insight: The agent **explains its reasoning** before each action, making
 
 **Research Task:**
 ```
-Thought: "I need to find the latest GDP data for France"
+Status: "Retrieving the latest GDP data for France"
 Action: search_web("France GDP 2024")
 Observation: "France GDP is €2.8 trillion in 2024"
-Thought: "Now I need to compare with Germany"
+Status: "Retrieving comparable GDP data for Germany"
 Action: search_web("Germany GDP 2024")
 Observation: "Germany GDP is €4.1 trillion in 2024"
-Thought: "I have both numbers, I can now create a comparison"
 Answer: "Germany's GDP (€4.1T) is larger than France's (€2.8T) by about 46%"
 ```
 
 **Debugging Code:**
 ```
-Thought: "The error mentions 'undefined variable x'. I should check where x is used"
+Status: "Searching for uses of variable x"
 Action: search_code("variable x")
 Observation: "x is used in line 45 but declared in line 50"
-Thought: "x is used before it's declared. I should move the declaration earlier"
 Action: suggest_fix("Move line 50 to line 44")
 Answer: "The issue is that variable x is used before declaration. Move the declaration from line 50 to before line 45"
 ```

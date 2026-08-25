@@ -18,7 +18,9 @@ By the end of this chapter, you'll be able to:
 ### 1. **LLM Initialization**
 Creating a ChatAnthropic instance that can be reused across multiple nodes:
 ```python
-llm = ChatAnthropic(model="claude-3-5-sonnet-20241022")
+import os
+
+llm = ChatAnthropic(model=os.getenv("ANTHROPIC_MODEL", "claude-sonnet-4-6"))
 ```
 
 ### 2. **Message Structure**

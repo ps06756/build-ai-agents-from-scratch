@@ -1,0 +1,5 @@
+# Direct dependencies are pinned for repeatable tutorial environments.
+# Install optional notebook tooling with: python3 -m pip install -e '.[dev]'
+langchain-anthropic==0.3.22
+langchain-core==0.3.86
+langgraph==0.6.11
