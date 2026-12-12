@@ -6,8 +6,7 @@ on:
     branches: [main]
 
 jobs:
-  # Chapters already ported to TypeScript.
-  typescript:
+  validate:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -19,25 +18,23 @@ jobs:
         run: npm ci
       - name: Type-check examples
         run: npm run typecheck
-      - name: Run examples that do not call a model
+      - name: Run examples without an API key
+        # Examples that don't call a model must run to completion.
+        # Examples that call Claude must get as far as the missing-key error,
+        # which shows that everything they import loads correctly.
         run: |
-          for file in chapters/0[23]-*/esempi/0*.ts; do
+          failed=0
+          for file in chapters/*/esempi/[0-9]*.ts; do
             echo "::group::$file"
-            npx tsx "$file"
+            if output=$(npx tsx "$file" 2>&1); then
+              echo "$output"
+            elif grep -q "Anthropic API key not found" <<< "$output"; then
+              echo "Stopped at the missing API key, as expected."
+            else
+              echo "$output"
+              echo "::error file=$file::Example failed"
+              failed=1
+            fi
             echo "::endgroup::"
           done
-
-  # Chapters still in Python. Remove this job once the port is complete.
-  python:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-      - name: Install project and notebook tooling
-        run: python -m pip install -e '.[dev]'
-      - name: Compile Python examples
-        run: python -m compileall -q chapters/01-Introduction\ To\ Gen\ AI/examples
-      - name: Validate notebook JSON and Python cells
-        run: python tools/validate_notebooks.py
+          exit $failed
