@@ -29,21 +29,37 @@ Questo file fissa le scelte di traduzione, così che tutti i capitoli usino gli 
 | LLM | LLM | Maschile: "un LLM" |
 | API key | API key | |
 
-## Nomi delle cartelle dei capitoli
+## Nomi dei pattern
 
-| Capitolo | Cartella |
-|---|---|
-| 1 | `01-introduzione-alla-gen-ai` |
-| 2 | `02-grafi-di-workflow-semplici` |
-| 3 | `03-archi-condizionali` |
-| 4 | `04-llm-nei-grafi` |
-| 5 | `05-tool-calling-di-base` |
-| 6 | `06-tool-calling-automatico` |
-| 7 | `07-pattern-avanzati-di-toolnode` |
-| 8 | `08-routing-con-command` |
-| 9 | `09-tecniche-di-prompting` |
-| 10 | `10-output-strutturato` |
-| 11 | `11-pattern-agentici` |
-| 12 | `12-agente-react` |
-| 13 | `13-agente-piano-ed-esecuzione` |
-| 14 | `14-agenti-riflessivi` |
+I nomi dei pattern agentici restano in inglese, perché è con questi nomi che li trovi in letteratura. Alla prima occorrenza aggiungi una breve spiegazione in italiano.
+
+| Inglese | Nel testo | Nota |
+|---|---|---|
+| ReAct (Reasoning + Acting) | ReAct | L'originale scrive "ReACT"; la grafia corretta è "ReAct" |
+| Plan-and-Execute | Plan-and-Execute | Alla prima occorrenza: "Plan-and-Execute (pianifica ed esegui)" |
+| Reflection | Reflection | Alla prima occorrenza: "Reflection (autocritica)"; un agente che la usa è un "agente riflessivo" |
+| multi-agent system | sistema multi-agente | |
+| human in the loop | human in the loop | Non si traduce |
+| zero-shot, few-shot, chain-of-thought | zero-shot, few-shot, chain-of-thought | Non si traducono |
+| system message | messaggio di sistema | Alla prima occorrenza: "messaggio di sistema (system message)" |
+
+## Capitoli
+
+Usa questi titoli e queste cartelle in tutti i link tra capitoli, anche verso capitoli non ancora portati.
+
+| Capitolo | Titolo | Cartella |
+|---|---|---|
+| 1 | Introduzione alla GenAI | `01-introduzione-alla-gen-ai` |
+| 2 | Grafi di workflow semplici | `02-grafi-di-workflow-semplici` |
+| 3 | Archi condizionali | `03-archi-condizionali` |
+| 4 | Chiamare gli LLM nei grafi | `04-llm-nei-grafi` |
+| 5 | Tool calling di base | `05-tool-calling-di-base` |
+| 6 | Tool calling automatico | `06-tool-calling-automatico` |
+| 7 | Pattern avanzati di ToolNode | `07-pattern-avanzati-di-toolnode` |
+| 8 | Routing con Command | `08-routing-con-command` |
+| 9 | Tecniche di prompting | `09-tecniche-di-prompting` |
+| 10 | Output strutturato | `10-output-strutturato` |
+| 11 | Pattern agentici | `11-pattern-agentici` |
+| 12 | Agente ReAct | `12-agente-react` |
+| 13 | Agente piano ed esecuzione | `13-agente-piano-ed-esecuzione` |
+| 14 | Agenti riflessivi | `14-agenti-riflessivi` |
