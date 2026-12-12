@@ -206,14 +206,14 @@ Ora serve l'arco condizionale che hai visto nel [capitolo 3](../03-archi-condizi
 function routeTools(state: State): "tools" | typeof END {
   const lastMessage = state.messages.at(-1);
 
-  if (lastMessage && isAIMessage(lastMessage) && lastMessage.tool_calls?.length) {
+  if (lastMessage && AIMessage.isInstance(lastMessage) && lastMessage.tool_calls?.length) {
     return "tools";
   }
   return END;
 }
 ```
 
-`isAIMessage` controlla che il messaggio sia un `AIMessage`. Dopo il controllo, TypeScript sa che il messaggio ha il campo `tool_calls`.
+`AIMessage.isInstance` controlla che il messaggio sia un `AIMessage`. Dopo il controllo, TypeScript sa che il messaggio ha il campo `tool_calls`.
 
 Questa funzione è così comune che LangGraph la offre già pronta: si chiama `toolsCondition` ed è in `@langchain/langgraph/prebuilt`, come `ToolNode`. Restituisce anche lei `"tools"` oppure `END`. L'esempio 1 chiama entrambe le funzioni sugli stessi due stati e ottiene le stesse risposte:
 

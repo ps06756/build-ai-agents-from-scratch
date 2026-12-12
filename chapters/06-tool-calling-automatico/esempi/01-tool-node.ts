@@ -11,7 +11,7 @@
  * Run with:
  *   npx tsx chapters/06-tool-calling-automatico/esempi/01-tool-node.ts
  */
-import { AIMessage, HumanMessage, isAIMessage, isToolMessage } from "@langchain/core/messages";
+import { AIMessage, HumanMessage, ToolMessage } from "@langchain/core/messages";
 import { END, MessagesAnnotation } from "@langchain/langgraph";
 import { ToolNode, toolsCondition } from "@langchain/langgraph/prebuilt";
 import { tools } from "./calculator-tools.ts";
@@ -51,7 +51,7 @@ const toolOutput = await toolNode.invoke({
 
 console.log("\nToolNode output: one ToolMessage per tool call");
 for (const message of toolOutput.messages) {
-  if (isToolMessage(message)) {
+  if (ToolMessage.isInstance(message)) {
     console.log(`  ${message.tool_call_id} | ${message.name} → ${message.text}`);
   }
 }
@@ -69,7 +69,7 @@ for (const message of toolOutput.messages) {
 function routeTools(state: State): "tools" | typeof END {
   const lastMessage = state.messages.at(-1);
 
-  if (lastMessage && isAIMessage(lastMessage) && lastMessage.tool_calls?.length) {
+  if (lastMessage && AIMessage.isInstance(lastMessage) && lastMessage.tool_calls?.length) {
     return "tools";
   }
   return END;

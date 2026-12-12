@@ -7,7 +7,7 @@
  * Run with:
  *   npx tsx --env-file=.env chapters/06-tool-calling-automatico/esempi/03-stream-agent.ts
  */
-import { isBaseMessage } from "@langchain/core/messages";
+import { BaseMessage } from "@langchain/core/messages";
 import { describeMessage, graph } from "./calculator-agent.ts";
 
 const question = "Calculate 100 divided by 4, then add 10 to the result";
@@ -28,7 +28,7 @@ for await (const chunk of stream) {
     // Both nodes return a list of messages. The update type is wider
     // (it also allows a single message or plain objects), so we keep
     // only the real message objects.
-    const messages = Array.isArray(update.messages) ? update.messages.filter(isBaseMessage) : [];
+    const messages = Array.isArray(update.messages) ? update.messages.filter((message) => BaseMessage.isInstance(message)) : [];
 
     for (const message of messages) {
       console.log(`  ${describeMessage(message)}`);

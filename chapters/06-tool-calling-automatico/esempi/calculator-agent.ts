@@ -9,7 +9,7 @@
  * It creates the model when it is imported, so it needs an API key.
  */
 import { ChatAnthropic } from "@langchain/anthropic";
-import { type BaseMessage, isAIMessage, isToolMessage } from "@langchain/core/messages";
+import { AIMessage, type BaseMessage, ToolMessage } from "@langchain/core/messages";
 import { END, MessagesAnnotation, START, StateGraph } from "@langchain/langgraph";
 import { ToolNode, toolsCondition } from "@langchain/langgraph/prebuilt";
 import { tools } from "./calculator-tools.ts";
@@ -65,11 +65,11 @@ export const graph = new StateGraph(MessagesAnnotation)
 
 /** Return a short, readable description of a message. */
 export function describeMessage(message: BaseMessage): string {
-  if (isAIMessage(message) && message.tool_calls?.length) {
+  if (AIMessage.isInstance(message) && message.tool_calls?.length) {
     const calls = message.tool_calls.map((call) => `${call.name}(${JSON.stringify(call.args)})`);
     return `[ai] calls ${calls.join(", ")}`;
   }
-  if (isToolMessage(message)) {
+  if (ToolMessage.isInstance(message)) {
     return `[tool] ${message.name} → ${message.text}`;
   }
   return `[${message.type}] ${message.text}`;
