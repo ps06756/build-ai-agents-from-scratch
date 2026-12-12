@@ -36,7 +36,7 @@ Learn the fundamental concepts:
 
 ---
 
-### [Chapter 2: Building Simple Workflow Graphs](./chapters/02-Building%20Simple%20Workflow%20Graphs/)
+### [Chapter 2: Building Simple Workflow Graphs](./chapters/02-grafi-di-workflow-semplici/)
 **Master the basics of LangGraph**
 
 Learn to build workflows without AI:
@@ -46,13 +46,13 @@ Learn to build workflows without AI:
 - Building linear workflows
 - Execution and debugging
 
-📓 **Notebook**: [workflow_graphs.ipynb](./chapters/02-Building%20Simple%20Workflow%20Graphs/workflow_graphs.ipynb)
+🟦 **TypeScript examples**: [esempi/](./chapters/02-grafi-di-workflow-semplici/esempi/) (Italian edition)
 
 **Example**: Article processing workflow with 3 steps
 
 ---
 
-### [Chapter 3: Conditional Edges](./chapters/03-Conditional%20Edges/)
+### [Chapter 3: Conditional Edges](./chapters/03-archi-condizionali/)
 **Add branching logic to your workflows**
 
 Learn to create decision-driven workflows:
@@ -62,7 +62,7 @@ Learn to create decision-driven workflows:
 - State-based decision making
 - Path mappings
 
-📓 **Notebook**: [conditional_edges.ipynb](./chapters/03-Conditional%20Edges/conditional_edges.ipynb)
+🟦 **TypeScript examples**: [esempi/](./chapters/03-archi-condizionali/esempi/) (Italian edition)
 
 **Examples**:
 - Request priority router (2 paths)
@@ -324,10 +324,15 @@ Each chapter contains Jupyter notebooks with complete, runnable code:
 
 ```bash
 # Navigate to a chapter
-cd chapters/02-Building\ Simple\ Workflow\ Graphs/
+cd chapters/04-Calling\ LLMs\ in\ Graphs/
 
 # Launch Jupyter
-jupyter lab workflow_graphs.ipynb
+jupyter lab llm_in_graphs.ipynb
+```
+
+Chapters already ported to TypeScript run with `tsx` from the repository root (after `npm install`):
+```bash
+npx tsx chapters/02-grafi-di-workflow-semplici/esempi/01-run-workflow.ts
 ```
 
 Or run the Python examples directly:
@@ -347,12 +352,12 @@ build-ai-agents-from-scratch/
 │   │   └── examples/
 │   │       ├── single_turn_conversation.py
 │   │       └── multi_turn_conversation.py
-│   ├── 02-Building Simple Workflow Graphs/
+│   ├── 02-grafi-di-workflow-semplici/
 │   │   ├── README.md
-│   │   └── workflow_graphs.ipynb
-│   ├── 03-Conditional Edges/
+│   │   └── esempi/
+│   ├── 03-archi-condizionali/
 │   │   ├── README.md
-│   │   └── conditional_edges.ipynb
+│   │   └── esempi/
 │   ├── 04-Calling LLMs in Graphs/
 │   │   ├── README.md
 │   │   └── llm_in_graphs.ipynb

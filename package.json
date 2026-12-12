@@ -1,0 +1,25 @@
+{
+  "name": "costruire-agenti-ai-da-zero",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Runnable LangGraph.js learning materials (Italian edition)",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@langchain/anthropic": "1.6.9",
+    "@langchain/core": "1.5.4",
+    "@langchain/langgraph": "1.8.0",
+    "mathjs": "15.3.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2"
+  }
+}
