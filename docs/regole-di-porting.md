@@ -1,6 +1,6 @@
 # Regole per il porting di un capitolo
 
-Queste regole descrivono come portare un capitolo dalla versione originale (Python, in inglese) a questa edizione (TypeScript, in italiano). I capitoli 2 e 3 sono il modello di riferimento: leggili prima di iniziare.
+Queste regole descrivono come è stato portato ogni capitolo dalla versione originale (Python, in inglese) a questa edizione (TypeScript, in italiano). Valgono anche per chi aggiunge o modifica un capitolo. I capitoli 2 e 3 sono il modello di riferimento: leggili prima di iniziare.
 
 - [Capitolo 2](../chapters/02-grafi-di-workflow-semplici/)
 - [Capitolo 3](../chapters/03-archi-condizionali/)
@@ -8,10 +8,9 @@ Queste regole descrivono come portare un capitolo dalla versione originale (Pyth
 
 ## 1. Perimetro
 
-- Lavora **solo** nella cartella del tuo capitolo. Non modificare il README principale, il workflow di CI, `package.json`, `tsconfig.json`, il glossario né gli altri capitoli: li aggiorna chi coordina il lavoro.
-- Crea la nuova cartella con il nome indicato nel [glossario](./glossario.md), poi cancella la cartella originale (con `rm -r`, non con git).
-- Non usare git: niente `git add`, `git mv`, `git commit`.
-- Non aggiungere dipendenze. Quelle disponibili sono `@langchain/langgraph`, `@langchain/core`, `@langchain/anthropic`, `zod` e `mathjs`. Se una dipendenza in più ti sembra indispensabile, segnalalo nel resoconto finale invece di installarla.
+- Lavora **solo** nella cartella del tuo capitolo. Il README principale, il workflow di CI, `package.json`, `tsconfig.json` e il glossario si aggiornano a parte.
+- La cartella del capitolo ha il nome indicato nel [glossario](./glossario.md).
+- Non aggiungere dipendenze senza un buon motivo. Quelle disponibili sono `@langchain/langgraph`, `@langchain/core`, `@langchain/anthropic`, `zod`, `mathjs` e `typescript`.
 
 ## 2. Cosa si traduce e cosa no
 
@@ -41,6 +40,8 @@ chapters/NN-nome-in-italiano/
 - **Stato**: `Annotation.Root({...})`, con i tipi ricavati da `typeof X.State` e `typeof X.Update`. Per i messaggi usa `MessagesAnnotation`, o il suo `spec` se servono altri campi.
 - **Schemi**: Zod al posto di Pydantic, sia per gli input dei tool sia per l'output strutturato.
 - **Tool**: `tool(fn, { name, description, schema })` da `@langchain/core/tools`.
+- **Output strutturato**: `llm.withStructuredOutput(schema, { method: "jsonSchema" })`. Il metodo predefinito si basa su una chiamata a un tool forzata, che i modelli con ragionamento sempre attivo, come `claude-sonnet-5-5`, non supportano.
+- **Riconoscere i messaggi**: `AIMessage.isInstance(...)`, `ToolMessage.isInstance(...)` e `BaseMessage.isInstance(...)`. Le funzioni `isAIMessage`, `isToolMessage` e `isBaseMessage` sono deprecate.
 - **Modello**: crealo sempre così, così il modello si sceglie dal file `.env`:
 
   ```ts
@@ -58,14 +59,8 @@ chapters/NN-nome-in-italiano/
 
 ## 5. Verifica
 
-- **Type-check**: `npm run typecheck` controlla tutto il progetto, compresi i capitoli su cui stanno lavorando altri. Guarda solo gli errori nella tua cartella:
-
-  ```bash
-  npx tsc -p . 2>&1 | grep "chapters/NN-"
-  ```
-
-  Non devono essercene.
-- **Esecuzione**: esegui tutti gli esempi che non chiamano un modello e controlla che l'output sia quello atteso. Gli esempi che chiamano Claude non si possono eseguire (non c'è una API key): verifica che arrivino almeno fino all'errore `Anthropic API key not found`, che indica che il resto del codice si carica senza problemi.
+- **Type-check**: `npm run typecheck` non deve dare errori.
+- **Esecuzione**: esegui tutti gli esempi che non chiamano un modello e controlla che l'output sia quello atteso. Senza API key, gli esempi che chiamano Claude devono arrivare almeno fino all'errore `Anthropic API key not found`, che indica che il resto del codice si carica senza problemi. La CI controlla entrambe le cose. Se hai una API key, esegui anche gli esempi che chiamano Claude.
 - **Affermazioni nel README**: ogni affermazione sul comportamento di TypeScript o di LangGraph.js deve essere verificata, con un piccolo esperimento in una cartella temporanea o leggendo il codice in `node_modules`. Se non riesci a verificarla, toglila o segnalala nel resoconto.
 
 ## 6. Il README del capitolo
@@ -90,7 +85,7 @@ Regole per il testo:
 
 ## 7. Resoconto finale
 
-Quando hai finito, riporta:
+Quando hai finito, riporta nella descrizione della pull request:
 
 - i file creati e la cartella originale cancellata
 - le differenze rispetto all'originale: esempi uniti, divisi, aggiunti o tolti, e perché
@@ -98,4 +93,4 @@ Quando hai finito, riporta:
 - i termini nuovi che hai aggiunto alla terminologia
 - le affermazioni che non sei riuscito a verificare
 - gli errori dell'originale che hai corretto
-- l'output del type-check filtrato sulla tua cartella e degli esempi che hai eseguito
+- l'output del type-check e degli esempi che hai eseguito

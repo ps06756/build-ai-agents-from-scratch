@@ -1,444 +1,157 @@
-# Build AI Agents From Scratch
+# Costruire agenti AI da zero
 
-Learn to build AI Agents from scratch using LangGraph and LangChain. This comprehensive tutorial series takes you from basic concepts to building autonomous AI agents with tools, memory, and complex workflows.
+Impara a costruire agenti AI da zero con [LangGraph.js](https://github.com/langchain-ai/langgraphjs) e TypeScript. Questo corso, diviso in capitoli, parte dai concetti di base e arriva ad agenti autonomi con tool, memoria e workflow complessi.
 
-## 📚 What You'll Learn
+Il corso è l'edizione italiana, riscritta in TypeScript, di [Build AI Agents From Scratch](https://github.com/ps06756/build-ai-agents-from-scratch) di Pratik Singhal, scritto in Python. Il testo è in italiano; il codice, i commenti e i prompt restano in inglese, come si usa di solito.
 
-- ✅ Core LangGraph concepts and patterns
-- ✅ Building sequential and conditional workflows
-- ✅ Integrating LLMs into graph workflows
-- ✅ Creating and using tools to extend LLM capabilities
-- ✅ Automated tool-calling agents
-- ✅ State management and data flow
-- ✅ Conditional routing and decision-making
-- ✅ Multi-step AI workflows
-- ✅ Effective prompting techniques for better LLM responses
-- ✅ Getting structured, type-safe JSON output from LLMs
-- ✅ Agentic architectural patterns (ReACT, Plan-and-Execute, Reflection)
-- ✅ Advanced multi-agent systems (Hierarchical, Router, Collaborative)
+## Cosa imparerai
 
-## 📖 Tutorial Chapters
+- i concetti e i pattern fondamentali di LangGraph
+- a costruire workflow sequenziali e condizionali
+- a integrare gli LLM nei workflow basati su grafi
+- a creare tool che estendono le capacità di un LLM
+- a costruire agenti che usano i tool in autonomia
+- a gestire lo stato e il flusso dei dati
+- a instradare l'esecuzione in base alle decisioni dell'LLM
+- le tecniche di prompting che migliorano le risposte
+- a ottenere dagli LLM output strutturato e tipizzato, con Zod
+- i principali pattern agentici: ReAct, Plan-and-Execute e Reflection
+- i sistemi multi-agente, a livello concettuale
 
-This repository is organized as a progressive tutorial series. Each chapter builds on the previous one, teaching you the fundamental concepts needed to build AI agents.
+## I capitoli
 
-### [Chapter 1: Introduction To Gen AI](./chapters/01-Introduction%20To%20Gen%20AI/)
-**Foundations of GenAI concepts**
+Ogni capitolo si basa su quelli precedenti. Ogni cartella contiene un `README.md` con la spiegazione e, tranne i capitoli concettuali, una cartella `esempi/` con il codice eseguibile.
 
-Learn the fundamental concepts:
-- What are LLMs and how they work
-- AI Agents and their architecture
-- Retrieval Augmented Generation (RAG)
-- Sessions and Memory (Short-term vs Long-term)
-- Tools and their role in AI systems
-- Human In The Loop patterns
+| # | Capitolo | Argomenti | Serve una API key? |
+|---|---|---|---|
+| 1 | [Introduzione alla GenAI](./chapters/01-introduzione-alla-gen-ai/) | LLM, agenti, RAG, sessioni e memoria, tool, human in the loop | Sì |
+| 2 | [Grafi di workflow semplici](./chapters/02-grafi-di-workflow-semplici/) | `StateGraph`, stato, nodi, archi, merge dello stato | No |
+| 3 | [Archi condizionali](./chapters/03-archi-condizionali/) | Funzioni di routing, path map, diramazioni a più vie, uscita anticipata | No |
+| 4 | [Chiamare gli LLM nei grafi](./chapters/04-llm-nei-grafi/) | Chiamate a Claude dai nodi, catene di chiamate, routing deciso dall'LLM | Sì |
+| 5 | [Tool calling di base](./chapters/05-tool-calling-di-base/) | Creare tool con Zod, collegarli al modello, eseguirli a mano | In parte |
+| 6 | [Tool calling automatico](./chapters/06-tool-calling-automatico/) | Il ciclo dell'agente, `ToolNode`, `toolsCondition`, streaming | In parte |
+| 7 | [Pattern avanzati di ToolNode](./chapters/07-pattern-avanzati-di-toolnode/) | Più `ToolNode`, gestione degli errori, nodi di esecuzione personalizzati | In parte |
+| 8 | [Routing con Command](./chapters/08-routing-con-command/) | `Command`, nodi che scelgono il passo successivo, uscita anticipata | In parte |
+| 9 | [Tecniche di prompting](./chapters/09-tecniche-di-prompting/) | Zero-shot, few-shot, messaggi di sistema, prompt template | In parte |
+| 10 | [Output strutturato](./chapters/10-output-strutturato/) | Schemi Zod, `withStructuredOutput`, validazione, routing tipizzato | In parte |
+| 11 | [Pattern agentici](./chapters/11-pattern-agentici/) | ReAct, Plan-and-Execute, Reflection, sistemi multi-agente, router | Capitolo concettuale |
+| 12 | [Agente ReAct](./chapters/12-agente-react/) | Ragionamento e azione a cicli, tracce osservabili, calcolatrice con mathjs | In parte |
+| 13 | [Agente piano ed esecuzione](./chapters/13-agente-piano-ed-esecuzione/) | Piani strutturati, esecuzione passo per passo, confronto con ReAct | In parte |
+| 14 | [Agenti riflessivi](./chapters/14-agenti-riflessivi/) | Autocritica, punteggi di qualità, miglioramento iterativo del codice | In parte |
 
-📓 **Notebook**: [hello_world_langgraph.ipynb](./chapters/01-Introduction%20To%20Gen%20AI/hello_world_langgraph.ipynb)
+"In parte" vuol dire che alcuni esempi del capitolo girano anche senza API key.
 
----
+## Per iniziare
 
-### [Chapter 2: Building Simple Workflow Graphs](./chapters/02-grafi-di-workflow-semplici/)
-**Master the basics of LangGraph**
+### Requisiti
 
-Learn to build workflows without AI:
-- StateGraph and state management
-- Creating nodes and connecting them with edges
-- Understanding state flow and merging
-- Building linear workflows
-- Execution and debugging
+- Node.js 22 o successivo
+- una conoscenza di base di TypeScript
+- una API key di Anthropic, che puoi ottenere su [console.anthropic.com](https://console.anthropic.com/)
 
-🟦 **TypeScript examples**: [esempi/](./chapters/02-grafi-di-workflow-semplici/esempi/) (Italian edition)
+### Installazione
 
-**Example**: Article processing workflow with 3 steps
+1. Clona il repository:
 
----
+   ```bash
+   git clone https://github.com/gabrieledarrigo/build-ai-agents-from-scratch.git
+   cd build-ai-agents-from-scratch
+   ```
 
-### [Chapter 3: Conditional Edges](./chapters/03-archi-condizionali/)
-**Add branching logic to your workflows**
+2. Installa le dipendenze:
 
-Learn to create decision-driven workflows:
-- Conditional edges vs normal edges
-- Writing routing functions
-- Multi-way branching (2, 3, or more paths)
-- State-based decision making
-- Path mappings
+   ```bash
+   npm install
+   ```
 
-🟦 **TypeScript examples**: [esempi/](./chapters/03-archi-condizionali/esempi/) (Italian edition)
+3. Copia `.env.example` in `.env` e inserisci la tua API key:
 
-**Examples**:
-- Request priority router (2 paths)
-- Content moderation system (3 paths)
+   ```bash
+   cp .env.example .env
+   ```
 
----
+   Nel file `.env` puoi anche scegliere il modello con `ANTHROPIC_MODEL`. Il file `.env` è escluso da git: non condividerlo.
 
-### [Chapter 4: Calling LLMs in Graphs](./chapters/04-Calling%20LLMs%20in%20Graphs/)
-**Integrate AI into your workflows**
+### Eseguire gli esempi
 
-Learn to use LLMs within graphs:
-- Initializing and configuring LLM instances
-- Calling LLMs from nodes
-- Chaining multiple LLM calls
-- LLM-driven conditional routing
-- Prompt structuring and response validation
-
-📓 **Notebook**: [llm_in_graphs.ipynb](./chapters/04-Calling%20LLMs%20in%20Graphs/llm_in_graphs.ipynb)
-
-**Examples**:
-- Blog generation with multiple LLM calls
-- Support ticket classifier with LLM-driven routing
-
----
-
-### [Chapter 5: Simple Tool Calling](./chapters/05-Simple%20Tool%20Calling/)
-**Extend LLM capabilities with tools**
-
-Learn the different ways to create tools:
-- `@tool` decorator for simple functions
-- `StructuredTool.from_function()` for custom metadata
-- Custom `BaseTool` classes for complex tools
-- Pydantic models for input validation
-- Binding tools to LLMs
-- Manual tool execution
-
-📓 **Notebook**: [creating_tools.ipynb](./chapters/05-Simple%20Tool%20Calling/creating_tools.ipynb)
-
-**Examples**: Calculator, weather, trip planner, search, and booking tools
-
----
-
-### [Chapter 6: Automated Tool Calling](./chapters/06-Automated%20Tool%20Calling/)
-**Build autonomous AI agents**
-
-Learn to automate tool execution in graphs:
-- The agent loop pattern (Think → Act → Think)
-- Using `ToolNode` for automatic execution
-- Conditional routing for tool calls
-- Building autonomous agents
-- Streaming and debugging agent execution
-
-📓 **Notebook**: [automated_tool_calling.ipynb](./chapters/06-Automated%20Tool%20Calling/automated_tool_calling.ipynb)
-
-**Example**: Calculator agent with automated tool execution
-
----
-
-### [Chapter 7: Advanced ToolNode Patterns](./chapters/07-Advanced%20ToolNode%20Patterns/)
-**Master advanced tool calling patterns**
-
-Learn sophisticated ToolNode techniques:
-- Understanding ToolNode internals
-- Multiple ToolNodes for different tool categories
-- Custom error handling and fallback mechanisms
-- Implementing custom ToolNode logic
-- Building production-ready agents
-- Complex multi-step tool chains
-
-📓 **Notebook**: [advanced_toolnode.ipynb](./chapters/07-Advanced%20ToolNode%20Patterns/advanced_toolnode.ipynb)
-
-**Examples**:
-- Research assistant with categorized tools
-- Error-handling tool execution
-- Data analysis agent with multiple tools
-
----
-
-### [Chapter 8: Command Pattern for Routing](./chapters/08-Command%20Pattern%20for%20Routing/)
-**Alternative routing approach to conditional edges**
-
-Learn the Command pattern for explicit routing:
-- Understanding Command vs conditional edges
-- Self-routing nodes that specify next steps
-- Using Command for early termination
-- LLM-driven Command routing
-- When to use each routing approach
-- Mixing Command and conditional edges
-
-📓 **Notebook**: [command_routing.ipynb](./chapters/08-Command%20Pattern%20for%20Routing/command_routing.ipynb)
-
-**Examples**:
-- Content moderation with Command
-- LLM-driven support ticket router
-- Validation workflow with early exit
-
----
-
-### [Chapter 9: Prompting Techniques](./chapters/09-Prompting%20Techniques/)
-**Master fundamental prompting patterns**
-
-Learn essential techniques for effective LLM communication:
-- Zero-shot vs few-shot prompting
-- System vs user messages for structured conversations
-- Reasoning-oriented prompting and concise, user-facing rationales
-- Prompt templates for reusable, consistent prompts
-- When to use each technique
-- Combining techniques for better results
-
-📓 **Notebook**: [prompting_techniques.ipynb](./chapters/09-Prompting%20Techniques/prompting_techniques.ipynb)
-
-**Examples**:
-- Sentiment analysis with zero-shot and few-shot
-- Customer support and technical expert agents
-- Math problem solving with CoT
-- Email generation with templates
-
----
-
-### [Chapter 10: Structured Output](./chapters/10-Structured%20Output/)
-**Get consistent, typed JSON responses from LLMs**
-
-Learn to get structured data instead of free-form text:
-- Why structured output is critical for production agents
-- Pydantic models for defining schemas
-- Using `with_structured_output()` for typed responses
-- Different field types (strings, numbers, lists, nested objects)
-- Literal types for constrained choices (enums)
-- Integrating structured output in LangGraph workflows
-- Error handling and validation
-
-📓 **Notebook**: [structured_output.ipynb](./chapters/10-Structured%20Output/structured_output.ipynb)
-
-**Examples**:
-- User profile extraction pipeline
-- Sales data analysis with structured insights
-- Email classification with conditional routing
-- Multi-step workflows with typed data flow
-
----
-
-### [Chapter 11: Agentic Patterns](./chapters/11-Agentic%20Patterns/)
-**Architectural patterns for building intelligent agents**
-
-Learn the major agentic patterns used in production AI systems:
-- **ReACT Pattern** - Reasoning and Acting in iterative cycles
-- **Plan-and-Execute** - Planning before execution
-- **Reflection** - Self-critique and improvement
-- **Multi-Agent Systems** - Multiple specialized agents working together
-- **Tool-Use Patterns** - Different approaches to tool integration
-- **Memory-Augmented Agents** - Agents with persistent memory
-- **Hierarchical Agents** - Manager-worker structures
-- **Router Pattern** - Intelligent delegation and routing
-- When to use each pattern and how to combine them
-
-📄 **Conceptual Guide**: This chapter focuses on understanding patterns, not implementation
-
----
-
-### [Chapter 12: ReACT Agent](./chapters/12-ReACT%20Agent/)
-**Build transparent, reasoning agents**
-
-Implement the ReACT (Reasoning + Acting) pattern:
-- How ReACT agents select actions step-by-step
-- Observable action traces before each tool call
-- Building the ReACT loop (Plan → Action → Observation)
-- Tool integration in reasoning workflows
-- Debugging and explainability
-- Multi-step problem solving with visible reasoning
-
-📓 **Notebook**: [react_agent.ipynb](./chapters/12-ReACT%20Agent/react_agent.ipynb)
-
-**Examples**:
-- Research assistant with web search and calculator
-- Multi-step reasoning with tool chaining
-- Observable tool trace for debugging
-
----
-
-### [Chapter 13: Plan-and-Execute Agent](./chapters/13-Plan-and-Execute%20Agent/)
-**Structured planning and systematic execution**
-
-Implement the Plan-and-Execute pattern:
-- Separating planning from execution
-- Creating structured plans with Pydantic
-- Step-by-step execution with progress tracking
-- Tool usage during plan execution
-- When to use Plan-and-Execute vs ReACT
-- Building predictable, efficient workflows
-
-📓 **Notebook**: [plan_and_execute_agent.ipynb](./chapters/13-Plan-and-Execute%20Agent/plan_and_execute_agent.ipynb)
-
-**Examples**:
-- Data analysis with structured planning
-- Multi-step research and comparison tasks
-- Comprehensive business report generation
-
----
-
-### [Chapter 14: Reflection Agent](./chapters/14-Reflection%20Agent/)
-**Self-improving agents through critique**
-
-Implement the Reflection pattern:
-- Self-critique and iterative improvement
-- Structured reflection with quality scoring
-- Code generation with refinement
-- Tool-assisted validation
-- Quality tracking across iterations
-- Balancing quality vs. cost
-
-📓 **Notebook**: [reflection_agent.ipynb](./chapters/14-Reflection%20Agent/reflection_agent.ipynb)
-
-**Examples**:
-- Code generation with quality improvement
-- Multi-criteria reflection (correctness, quality, documentation)
-- Iterative refinement to production-ready code
-
----
-
-## 🚀 Getting Started
-
-### Prerequisites
-
-- Python 3.11+
-- Basic understanding of Python
-- An Anthropic API key (get one at [console.anthropic.com](https://console.anthropic.com/))
-
-### Installation
-
-1. Clone this repository:
-```bash
-git clone https://github.com/ps06756/build-ai-agents-from-scratch.git
-cd build-ai-agents-from-scratch
-```
-
-2. Create an isolated environment and install dependencies:
-```bash
-python3 -m venv .venv
-source .venv/bin/activate  # Windows: .venv\\Scripts\\activate
-python3 -m pip install --upgrade pip
-python3 -m pip install -e '.[dev]'
-```
-
-3. Set up your API key:
-```bash
-# Linux/Mac
-export ANTHROPIC_API_KEY='your-api-key-here'
-# Optional: choose any model available to your Anthropic account
-export ANTHROPIC_MODEL='claude-sonnet-4-6'
-
-# Windows
-set ANTHROPIC_API_KEY=your-api-key-here
-set ANTHROPIC_MODEL=claude-sonnet-4-6
-```
-
-### Running the Examples
-
-Each chapter contains Jupyter notebooks with complete, runnable code:
+Gli esempi sono semplici file TypeScript che si eseguono con [tsx](https://tsx.is/) dalla cartella principale del repository. Per quelli che chiamano Claude, aggiungi `--env-file=.env`:
 
 ```bash
-# Navigate to a chapter
-cd chapters/04-Calling\ LLMs\ in\ Graphs/
-
-# Launch Jupyter
-jupyter lab llm_in_graphs.ipynb
-```
-
-Chapters already ported to TypeScript run with `tsx` from the repository root (after `npm install`):
-```bash
+# Un esempio che non chiama il modello
 npx tsx chapters/02-grafi-di-workflow-semplici/esempi/01-run-workflow.ts
+
+# Un esempio che chiama Claude
+npx tsx --env-file=.env chapters/04-llm-nei-grafi/esempi/01-blog-generator.ts
 ```
 
-Or run the Python examples directly:
+Senza API key, gli esempi che chiamano Claude si fermano subito con l'errore `Anthropic API key not found`. Ogni capitolo indica nel suo README quali esempi girano anche senza.
+
+Per controllare i tipi di tutti gli esempi:
+
 ```bash
-cd chapters/01-Introduction\ To\ Gen\ AI/examples/
-python3 single_turn_conversation.py
+npm run typecheck
 ```
 
-## 📁 Repository Structure
+## Struttura del repository
 
 ```
 build-ai-agents-from-scratch/
 ├── chapters/
-│   ├── 01-Introduction To Gen AI/
-│   │   ├── README.md
-│   │   ├── hello_world_langgraph.ipynb
-│   │   └── examples/
-│   │       ├── single_turn_conversation.py
-│   │       └── multi_turn_conversation.py
+│   ├── 01-introduzione-alla-gen-ai/
+│   │   ├── README.md          ← la spiegazione, in italiano
+│   │   └── esempi/            ← il codice, in TypeScript
 │   ├── 02-grafi-di-workflow-semplici/
-│   │   ├── README.md
-│   │   └── esempi/
-│   ├── 03-archi-condizionali/
-│   │   ├── README.md
-│   │   └── esempi/
-│   ├── 04-Calling LLMs in Graphs/
-│   │   ├── README.md
-│   │   └── llm_in_graphs.ipynb
-│   ├── 05-Simple Tool Calling/
-│   │   ├── README.md
-│   │   └── creating_tools.ipynb
-│   ├── 06-Automated Tool Calling/
-│   │   ├── README.md
-│   │   └── automated_tool_calling.ipynb
-│   ├── 07-Advanced ToolNode Patterns/
-│   │   ├── README.md
-│   │   └── advanced_toolnode.ipynb
-│   ├── 08-Command Pattern for Routing/
-│   │   ├── README.md
-│   │   └── command_routing.ipynb
-│   ├── 09-Prompting Techniques/
-│   │   ├── README.md
-│   │   └── prompting_techniques.ipynb
-│   ├── 10-Structured Output/
-│   │   ├── README.md
-│   │   └── structured_output.ipynb
-│   ├── 11-Agentic Patterns/
-│   │   └── README.md
-│   ├── 12-ReACT Agent/
-│   │   ├── README.md
-│   │   └── react_agent.ipynb
-│   ├── 13-Plan-and-Execute Agent/
-│   │   ├── README.md
-│   │   └── plan_and_execute_agent.ipynb
-│   └── 14-Reflection Agent/
-│       ├── README.md
-│       └── reflection_agent.ipynb
-└── README.md
+│   ├── ...
+│   └── 14-agenti-riflessivi/
+├── docs/
+│   ├── checklist-per-la-produzione.md
+│   ├── glossario.md           ← termini e convenzioni di traduzione
+│   └── regole-di-porting.md   ← come è stato portato ogni capitolo
+├── .env.example
+├── package.json
+└── tsconfig.json
 ```
 
-## 🎯 Learning Path
+## Percorso consigliato
 
-**Recommended Order:**
-1. Start with **Chapter 1** to understand GenAI fundamentals
-2. Progress through **Chapters 2-3** to master graph mechanics and routing
-3. Learn to integrate AI in **Chapter 4**
-4. Extend capabilities with tools in **Chapters 5-6**
-5. Master advanced patterns in **Chapter 7** for production-ready agents
-6. Learn alternative routing with **Chapter 8** (Command pattern)
-7. Master prompting techniques in **Chapter 9** for effective LLM communication
-8. Get structured, typed responses in **Chapter 10** for production reliability
-9. Understand agentic architectural patterns in **Chapter 11** to design sophisticated agents
-10. Implement specific patterns:
-    - **Chapter 12**: ReACT agents for transparent reasoning
-    - **Chapter 13**: Plan-and-Execute for structured workflows
-    - **Chapter 14**: Reflection for high-quality outputs
+1. Comincia dal **capitolo 1** per i concetti fondamentali della GenAI.
+2. Con i **capitoli 2 e 3** impari la meccanica dei grafi e il routing.
+3. Nel **capitolo 4** integri l'AI nei grafi.
+4. Con i **capitoli 5 e 6** dai dei tool all'LLM.
+5. Il **capitolo 7** mostra i pattern avanzati per agenti pronti per la produzione.
+6. Il **capitolo 8** presenta un modo alternativo di fare routing, con `Command`.
+7. Il **capitolo 9** insegna le tecniche di prompting.
+8. Il **capitolo 10** spiega come ottenere risposte strutturate e tipizzate.
+9. Il **capitolo 11** introduce i pattern agentici.
+10. I **capitoli 12, 13 e 14** implementano i pattern ReAct, Plan-and-Execute e Reflection.
 
-Each chapter builds on previous concepts, so following the order is recommended for beginners.
+Il capitolo 8 è un'alternativa agli archi condizionali del capitolo 3: puoi usare l'uno o l'altro approccio, a seconda dei casi. Il capitolo 11 è concettuale e collega i pattern che implementi nei capitoli 12–14.
 
-**Note**:
-- Chapter 8 presents an alternative to Chapter 3's conditional edges - you can use either approach based on your needs!
-- Chapter 11 is conceptual and ties together patterns that you implement in Chapters 12-14
-- The course currently ends at Chapter 14; later multi-agent chapters are planned rather than linked prematurely.
+## Note per la produzione
 
-## 🤝 Contributing
+Gli esempi sono pensati per imparare. Prima di collegare un agente a dati reali o a tool con effetti collaterali, leggi la [checklist per la produzione](./docs/checklist-per-la-produzione.md).
 
-Contributions are welcome! If you find issues or have suggestions for improvements:
-1. Fork the repository
-2. Create a feature branch
-3. Submit a pull request
+## Contribuire
 
-## Production notes
+I contributi sono benvenuti. Se trovi un errore o hai un suggerimento:
 
-The examples prioritize learning. Review the [production checklist](./docs/production-checklist.md) before connecting an agent to real data or side-effecting tools.
+1. fai un fork del repository
+2. crea un branch
+3. apri una pull request
 
-## 📄 License
+Se porti o modifichi un capitolo, segui le [regole di porting](./docs/regole-di-porting.md) e il [glossario](./docs/glossario.md).
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+## Licenza
 
-## 🙏 Acknowledgments
+Il progetto è distribuito con licenza MIT: vedi il file [LICENSE](LICENSE).
 
-Built with:
-- [LangGraph](https://github.com/langchain-ai/langgraph) - Framework for building agent workflows
-- [LangChain](https://github.com/langchain-ai/langchain) - LLM application framework
-- [Anthropic Claude](https://www.anthropic.com/claude) - Advanced language model
+## Riconoscimenti
+
+- [Build AI Agents From Scratch](https://github.com/ps06756/build-ai-agents-from-scratch) di Pratik Singhal, il corso originale in Python da cui nasce questa edizione
+- [LangGraph.js](https://github.com/langchain-ai/langgraphjs), il framework per costruire workflow di agenti
+- [LangChain.js](https://github.com/langchain-ai/langchainjs), il framework per applicazioni basate su LLM
+- [Claude](https://www.anthropic.com/claude) di Anthropic, il modello usato negli esempi
 
 ---
 
-**Ready to start building AI agents?** Begin with [Chapter 1: Introduction To Gen AI](./chapters/01-Introduction%20To%20Gen%20AI/) →
+**Pronto a costruire agenti AI?** Comincia dal [capitolo 1: Introduzione alla GenAI](./chapters/01-introduzione-alla-gen-ai/).

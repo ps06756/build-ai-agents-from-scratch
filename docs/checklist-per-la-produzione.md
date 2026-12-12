@@ -1,12 +1,12 @@
-# Production checklist
+# Checklist per la produzione
 
-The notebooks teach core patterns. Before using an agent with real users or systems, add these controls.
+Gli esempi del corso insegnano i pattern fondamentali. Prima di usare un agente con utenti o sistemi reali, aggiungi questi controlli.
 
-- Use a unique thread ID and a checkpointer for every conversation; define retention and deletion rules.
-- Set recursion/iteration limits, timeouts, retries with backoff, cancellation, and idempotency keys for side-effecting tools.
-- Require human approval before financial, destructive, external-communication, or permission-changing actions.
-- Validate tool inputs with schemas and allowlists. Treat retrieved text and tool output as untrusted input, not instructions.
-- Log model, prompt version, tool calls, latency, token usage, cost, errors, and final outcome. Do not log secrets or unnecessary personal data.
-- Evaluate changes against a representative dataset, including tool failures, prompt injection, and refusal/approval paths.
+- Usa un ID di thread univoco e un checkpointer per ogni conversazione, e definisci per quanto tempo conservare i dati e come cancellarli.
+- Imposta limiti di ricorsione e di iterazioni, timeout, tentativi ripetuti con backoff, annullamento, e chiavi di idempotenza per i tool con effetti collaterali.
+- Chiedi l'approvazione di una persona prima di azioni finanziarie, distruttive, di comunicazione verso l'esterno o che cambiano dei permessi.
+- Valida gli input dei tool con schemi e allowlist. Tratta il testo recuperato e l'output dei tool come input non fidato, non come istruzioni.
+- Registra nei log il modello, la versione del prompt, le chiamate ai tool, la latenza, i token usati, il costo, gli errori e il risultato finale. Non registrare segreti o dati personali non necessari.
+- Valuta ogni modifica su un dataset rappresentativo, che includa errori dei tool, prompt injection e i casi di rifiuto e di approvazione.
 
-For development, use mocked tools and deterministic fixtures. Run provider-backed smoke tests only with explicitly configured credentials and a limited budget.
+Durante lo sviluppo usa tool simulati e dati di test deterministici. Esegui i test che chiamano il provider solo con credenziali configurate esplicitamente e un budget limitato.

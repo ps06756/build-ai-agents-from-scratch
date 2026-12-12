@@ -265,4 +265,4 @@ Gli archi condizionali sono fondamentali per costruire agenti capaci di prendere
 ---
 
 **Capitolo precedente**: [Capitolo 2 - Grafi di workflow semplici](../02-grafi-di-workflow-semplici/)
-**Capitolo successivo**: [Capitolo 4 - Chiamare gli LLM nei grafi](../04-Calling%20LLMs%20in%20Graphs/): impara a integrare l'AI nei tuoi workflow.
+**Capitolo successivo**: [Capitolo 4 - Chiamare gli LLM nei grafi](../04-llm-nei-grafi/): impara a integrare l'AI nei tuoi workflow.

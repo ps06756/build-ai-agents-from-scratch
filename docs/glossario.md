@@ -28,6 +28,22 @@ Questo file fissa le scelte di traduzione, così che tutti i capitoli usino gli 
 | schema | schema | |
 | LLM | LLM | Maschile: "un LLM" |
 | API key | API key | |
+| agent loop | ciclo dell'agente | Alla prima occorrenza: "ciclo dell'agente (in inglese _agent loop_)" |
+| tool call | tool call | Non si traduce; il plurale è "le tool call" |
+| action, observation | azione, osservazione | Nella traccia di ReAct; alla prima occorrenza con l'inglese in corsivo |
+| execution trace | traccia di esecuzione | |
+| streaming, token, chatbot | streaming, token, chatbot | Non si traducono |
+| session | sessione | |
+| short-term / long-term memory | memoria a breve termine / a lungo termine | |
+| checkpointer, store | checkpointer, store | Non si traducono; in corsivo alla prima occorrenza |
+| prompt template | prompt template | Non si traduce |
+| chain | chain | Non si traduce |
+| conversation history | cronologia della conversazione | |
+| replanning | ripianificazione | |
+| extended thinking | ragionamento esteso | Alla prima occorrenza: "ragionamento esteso (_extended thinking_)" |
+| reflector | revisore | Il nodo nel codice resta `reflector` |
+| type guard | type guard | Non si traduce |
+| rate limiting | rate limiting | Non si traduce |
 
 ## Nomi dei pattern
 
