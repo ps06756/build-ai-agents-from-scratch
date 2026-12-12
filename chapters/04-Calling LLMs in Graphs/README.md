@@ -87,5 +87,5 @@ The notebook includes:
 
 ---
 
-**Previous Chapter**: [Chapter 3 - Conditional Edges](../03-Conditional%20Edges/)
+**Previous Chapter**: [Chapter 3 - Conditional Edges](../03-archi-condizionali/)
 **Next Chapter**: [Chapter 5 - Simple Tool Calling](../05-Simple%20Tool%20Calling/) - Learn how to create tools that extend LLM capabilities.
